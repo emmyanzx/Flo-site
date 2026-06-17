@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowDesk – Work Smarter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ========== TOAST ========== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ========== SIGNUP MODAL ========== -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+        <div class="modal-icon">🚀</div>
+        <h3 id="modalTitle">Start your free account</h3>
+        <p class="modal-sub">Free for up to 5 members. No credit card needed.</p>
+        <div class="modal-form">
+          <input type="text" id="signupName" placeholder="Your full name" class="modal-input" />
+          <input type="email" id="signupEmail" placeholder="Work email address" class="modal-input" />
+          <button class="modal-btn" id="modalSubmit">Create my account →</button>
+        </div>
+        <p class="modal-note">By signing up you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      </div>
+    </div>
+
+    <!-- ========== DEMO MODAL ========== -->
+    <div class="modal-overlay" id="demoOverlay">
+      <div class="modal modal--demo" role="dialog" aria-modal="true">
+        <button class="modal-close" id="demoClose" aria-label="Close demo">✕</button>
+        <div class="demo-screen">
+          <div class="demo-topbar">
+            <span class="demo-logo">Flow<b>Desk</b></span>
+            <div class="demo-tabs">
+              <button class="demo-tab active" data-tab="tasks">Tasks</button>
+              <button class="demo-tab" data-tab="focus">Focus</button>
+              <button class="demo-tab" data-tab="team">Team</button>
+            </div>
+          </div>
+          <!-- Tasks Tab -->
+          <div class="demo-panel" id="tab-tasks">
+            <div class="demo-panel-header">
+              <span>My Tasks</span>
+              <button class="demo-add-btn" id="demoAddTask">+ Add task</button>
+            </div>
+            <ul class="demo-task-list" id="demoTaskList">
+              <li class="demo-task-item done">
+                <input type="checkbox" checked onchange="toggleDemoTask(this)" />
+                <span>Finalize Q2 report</span>
+                <span class="demo-priority high">High</span>
+              </li>
+              <li class="demo-task-item">
+                <input type="checkbox" onchange="toggleDemoTask(this)" />
+                <span>Review design mockups</span>
+                <span class="demo-priority med">Med</span>
+              </li>
+              <li class="demo-task-item">
+                <input type="checkbox" onchange="toggleDemoTask(this)" />
+                <span>Prep onboarding docs</span>
+                <span class="demo-priority low">Low</span>
+              </li>
+            </ul>
+            <div class="demo-add-row" id="demoAddRow" style="display:none;">
+              <input type="text" id="demoTaskInput" placeholder="New task name..." class="demo-task-input" />
+              <button onclick="submitDemoTask()">Add</button>
+            </div>
+          </div>
+          <!-- Focus Tab -->
+          <div class="demo-panel" id="tab-focus" style="display:none;">
+            <div class="focus-timer-wrap">
+              <p class="focus-label">Focus session</p>
+              <div class="focus-clock" id="focusClock">25:00</div>
+              <div class="focus-btns">
+                <button class="focus-btn" id="focusStart">▶ Start</button>
+                <button class="focus-btn focus-btn--reset" id="focusReset">↺ Reset</button>
+              </div>
+              <p class="focus-note">Stay focused. FlowDesk blocks distractions automatically.</p>
+            </div>
+          </div>
+          <!-- Team Tab -->
+          <div class="demo-panel" id="tab-team" style="display:none;">
+            <p class="demo-panel-header"><span>Team Workload</span></p>
+            <div class="team-list">
+              <div class="team-row">
+                <div class="team-avatar" style="background:#E1F5EE;color:#0F6E56;">AJ</div>
+                <div class="team-info">
+                  <span class="team-name">Alex J.</span>
+                  <div class="team-bar-wrap"><div class="team-bar" style="width:78%;background:#1D9E75;"></div></div>
+                </div>
+                <span class="team-count">7 tasks</span>
+              </div>
+              <div class="team-row">
+                <div class="team-avatar" style="background:#FAEEDA;color:#854F0B;">SK</div>
+                <div class="team-info">
+                  <span class="team-name">Sara K.</span>
+                  <div class="team-bar-wrap"><div class="team-bar" style="width:55%;background:#EF9F27;"></div></div>
+                </div>
+                <span class="team-count">5 tasks</span>
+              </div>
+              <div class="team-row">
+                <div class="team-avatar" style="background:#F1EFE8;color:#5F5E5A;">MO</div>
+                <div class="team-info">
+                  <span class="team-name">Marcus O.</span>
+                  <div class="team-bar-wrap"><div class="team-bar" style="width:30%;background:#B4B2A9;"></div></div>
+                </div>
+                <span class="team-count">3 tasks</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== NAV ========== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-logo">Flow<span>Desk</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-anchor">Home</a></li>
+        <li><a href="#features" class="nav-anchor">Features</a></li>
+        <li><a href="#pricing" class="nav-anchor">Pricing</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+        <button class="nav-cta" onclick="openModal()">Get started free</button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" class="mobile-link" onclick="closeMobileMenu()">Home</a>
+      <a href="#features" class="mobile-link" onclick="closeMobileMenu()">Features</a>
+      <a href="#pricing" class="mobile-link" onclick="closeMobileMenu()">Pricing</a>
+      <button class="mobile-cta" onclick="closeMobileMenu(); openModal();">Get started free</button>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <header class="hero" id="home">
+      <div class="hero-copy reveal">
+        <div class="hero-badge">Now in public beta</div>
+        <h1>Work that actually <em>flows.</em></h1>
+        <p class="hero-sub">
+          FlowDesk helps busy teams manage tasks, protect focus time, and cut
+          meeting overload — all in one calm, clutter-free workspace.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="openModal()">Start for free</button>
+          <button class="btn-secondary" onclick="openDemo()">Watch demo →</button>
+        </div>
+        <div class="hero-social-proof">
+          <div class="avatars">
+            <div class="av" style="background:#F4A261;">T</div>
+            <div class="av" style="background:#E76F51;">J</div>
+            <div class="av" style="background:#2A9D8F;">M</div>
+            <div class="av" style="background:#457B9D;">P</div>
+          </div>
+          <span>Trusted by <strong>4,000+</strong> teams worldwide</span>
+        </div>
+      </div>
+
+      <!-- Live interactive dashboard -->
+      <div class="hero-visual reveal reveal--right" aria-label="FlowDesk app preview">
+        <div class="ui-bar">
+          <span class="ui-title">Team Dashboard</span>
+          <span class="ui-date" id="liveDate"></span>
+        </div>
+        <div class="ui-stats">
+          <div class="stat-pill">
+            <span class="stat-num" data-count="12">0</span>
+            <span class="stat-label">Tasks done</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" data-count="3">0</span>
+            <span class="stat-label">In progress</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num">2h</span>
+            <span class="stat-label">Focus time</span>
+          </div>
+        </div>
+        <div class="ui-tasks" id="dashboardTasks">
+          <div class="task-row" data-status="done">
+            <input type="checkbox" class="task-check" checked onchange="toggleDashTask(this)" />
+            <span class="task-name">Finalize Q2 report</span>
+            <span class="task-tag tag-done">Done</span>
+          </div>
+          <div class="task-row" data-status="progress">
+            <input type="checkbox" class="task-check" onchange="toggleDashTask(this)" />
+            <span class="task-name">Review design mockups</span>
+            <span class="task-tag tag-progress">In progress</span>
+          </div>
+          <div class="task-row" data-status="later">
+            <input type="checkbox" class="task-check" onchange="toggleDashTask(this)" />
+            <span class="task-name">Prep onboarding docs</span>
+            <span class="task-tag tag-later">Later</span>
+          </div>
+        </div>
+        <div class="ui-add-row">
+          <input type="text" id="dashNewTask" placeholder="Add a task..." class="ui-task-input" />
+          <button class="ui-add-btn" onclick="addDashTask()">+</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features" id="features">
+      <p class="section-label reveal">Why FlowDesk</p>
+      <h2 class="reveal">Everything your team needs.<br />Nothing it doesn't.</h2>
+      <p class="section-sub reveal">Built for team leads who are tired of juggling five tools just to get work done.</p>
+
+      <div class="features-grid">
+        <div class="feature-card reveal" onclick="expandFeature(this)">
+          <div class="feature-icon">🗂</div>
+          <h3>Smart Task Management</h3>
+          <p>Prioritize, assign, and track tasks with zero friction. FlowDesk surfaces what matters most so nothing slips through the cracks.</p>
+          <div class="feature-expand">
+            <p>Drag and drop tasks across boards, set due dates, add assignees, and get automatic priority suggestions based on deadlines. Works with your existing workflow.</p>
+          </div>
+          <button class="feature-learn-btn">Learn more ↓</button>
+        </div>
+        <div class="feature-card reveal" onclick="expandFeature(this)">
+          <div class="feature-icon">⏱</div>
+          <h3>Focus Time Blocking</h3>
+          <p>Automatically carve out uninterrupted blocks in your team's calendar. Deep work, protected — no calendar gymnastics required.</p>
+          <div class="feature-expand">
+            <p>FlowDesk analyzes your schedule and automatically finds optimal focus windows. It mutes notifications, declines low-priority meeting invites, and tracks your productive hours.</p>
+          </div>
+          <button class="feature-learn-btn">Learn more ↓</button>
+        </div>
+        <div class="feature-card reveal" onclick="expandFeature(this)">
+          <div class="feature-icon">📉</div>
+          <h3>Meeting Load Reduction</h3>
+          <p>FlowDesk replaces status meetings with async updates. Your team stays aligned without the daily 30-minute check-in drag.</p>
+          <div class="feature-expand">
+            <p>Automatic daily digests replace standups. Every team member's progress is summarized and shared — no meeting required. Cut meeting time by up to 60%.</p>
+          </div>
+          <button class="feature-learn-btn">Learn more ↓</button>
+        </div>
+        <div class="feature-card reveal" onclick="expandFeature(this)">
+          <div class="feature-icon">📊</div>
+          <h3>Team Clarity Dashboard</h3>
+          <p>One view for every team member's workload, blockers, and progress. Spot bottlenecks early and keep projects on track.</p>
+          <div class="feature-expand">
+            <p>Live workload heatmaps, burndown charts, and blocker alerts keep you ahead of deadlines. Export reports to PDF or share live links with stakeholders.</p>
+          </div>
+          <button class="feature-learn-btn">Learn more ↓</button>
+        </div>
+        <div class="feature-card reveal" onclick="expandFeature(this)">
+          <div class="feature-icon">🔗</div>
+          <h3>Tool Integrations</h3>
+          <p>Connect Slack, Notion, GitHub, and 40+ tools. FlowDesk becomes the hub — not another silo added to your stack.</p>
+          <div class="feature-expand">
+            <p>One-click setup for Slack, Jira, GitHub, Figma, Google Calendar, and more. Two-way sync keeps everything up to date automatically.</p>
+          </div>
+          <button class="feature-learn-btn">Learn more ↓</button>
+        </div>
+        <div class="feature-card reveal" onclick="expandFeature(this)">
+          <div class="feature-icon">🔒</div>
+          <h3>Enterprise-Grade Privacy</h3>
+          <p>SOC 2 compliant, with granular permissions and audit logs. Your team's data stays yours — always.</p>
+          <div class="feature-expand">
+            <p>End-to-end encryption, SSO support, role-based access controls, and detailed audit trails. Hosted in your region of choice. GDPR and CCPA compliant.</p>
+          </div>
+          <button class="feature-learn-btn">Learn more ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRICING ========== -->
+    <section class="pricing-section reveal" id="pricing">
+      <p class="section-label">Simple pricing</p>
+      <h2>Pick your plan</h2>
+      <p class="section-sub">All plans include a 14-day free trial. No credit card required.</p>
+
+      <div class="pricing-toggle">
+        <span>Monthly</span>
+        <label class="switch">
+          <input type="checkbox" id="billingToggle" onchange="toggleBilling()" />
+          <span class="slider"></span>
+        </label>
+        <span>Annual <em class="save-badge">Save 20%</em></span>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <p class="plan-name">Starter</p>
+          <div class="plan-price">
+            <span class="price-amount" data-monthly="0" data-annual="0">$0</span>
+            <span class="price-period">/month</span>
+          </div>
+          <p class="plan-desc">Perfect for freelancers and solo workers.</p>
+          <ul class="plan-features">
+            <li>✓ Up to 5 tasks</li>
+            <li>✓ 1 user</li>
+            <li>✓ Basic dashboard</li>
+            <li>✗ Integrations</li>
+            <li>✗ Focus blocking</li>
+          </ul>
+          <button class="plan-btn plan-btn--outline" onclick="openModal()">Get started free</button>
+        </div>
+        <div class="pricing-card pricing-card--featured reveal">
+          <div class="plan-badge">Most popular</div>
+          <p class="plan-name">Pro</p>
+          <div class="plan-price">
+            <span class="price-amount" data-monthly="12" data-annual="10">$12</span>
+            <span class="price-period">/user/month</span>
+          </div>
+          <p class="plan-desc">Everything growing teams need to ship faster.</p>
+          <ul class="plan-features">
+            <li>✓ Unlimited tasks</li>
+            <li>✓ Up to 20 users</li>
+            <li>✓ Full dashboard</li>
+            <li>✓ 40+ integrations</li>
+            <li>✓ Focus time blocking</li>
+          </ul>
+          <button class="plan-btn" onclick="openModal()">Start free trial</button>
+        </div>
+        <div class="pricing-card reveal">
+          <p class="plan-name">Enterprise</p>
+          <div class="plan-price">
+            <span class="price-amount" data-monthly="39" data-annual="32">$39</span>
+            <span class="price-period">/user/month</span>
+          </div>
+          <p class="plan-desc">Advanced security and controls for large teams.</p>
+          <ul class="plan-features">
+            <li>✓ Everything in Pro</li>
+            <li>✓ Unlimited users</li>
+            <li>✓ SSO & audit logs</li>
+            <li>✓ Priority support</li>
+            <li>✓ Custom onboarding</li>
+          </ul>
+          <button class="plan-btn plan-btn--outline" onclick="showToast('Our sales team will reach out soon! 📞')">Talk to sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="cta-section">
+      <div class="cta-box reveal">
+        <div class="cta-copy">
+          <h2>Ready to cut the chaos?</h2>
+          <p>Join 4,000+ teams who've reclaimed their workday with FlowDesk. Free for up to 5 members — no credit card needed.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn-white" onclick="openModal()">Get started free</button>
+          <button class="btn-ghost" onclick="showToast('Our sales team will reach out soon! 📞')">Talk to sales</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">Flow<span>Desk</span></div>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#" onclick="showToast('Blog coming soon! ✍️'); return false;">Blog</a></li>
+          <li><a href="#" onclick="showToast('We\'re hiring! 🎉'); return false;">Careers</a></li>
+          <li><a href="#" onclick="showToast('Privacy policy opens here 🔒'); return false;">Privacy</a></li>
+        </ul>
+        <p class="footer-copy">© 2025 FlowDesk, Inc. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
